@@ -20,10 +20,10 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Hexagonal Architecture**:
-  - `src/domain/model/`, `src/domain/port/`, `src/domain/service/`
-  - `src/application/` (orchestration/use-cases)
-  - `src/adapter/in/`, `src/adapter/out/`
+- **Hexagonal Architecture (Feature-Based)**:
+  - `src/domain/[feature]/model/`, `src/domain/[feature]/port/`, `src/domain/[feature]/service/`
+  - `src/application/[feature]/` (Use Cases)
+  - `src/adapter/in/[feature]/`, `src/adapter/out/[feature]/`
   - `tests/domain/`, `tests/integration/`, `tests/contract/`
 
 <!-- 
@@ -89,12 +89,15 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Create [Entity1] model in src/domain/[feature]/model/[entity1].java
+- [ ] T013 [P] [US1] Create [Entity2] model in src/domain/[feature]/model/[entity2].java
+- [ ] T014 [US1] Create MyBatis Mapper interface in src/adapter/out/[feature]/[Name]Mapper.java
+- [ ] T015 [US1] Create MyBatis XML Mapper in src/main/resources/mapper/[feature]/[Name]Mapper.xml
+- [ ] T016 [US1] Implement Persistence Adapter in src/adapter/out/[feature]/Persistence[Name]Adapter.java
+- [ ] T017 [US1] Implement [Service] in src/domain/[feature]/service/[service].java (depends on T012, T013, T016)
+- [ ] T018 [US1] Implement [endpoint/feature] in src/adapter/in/[feature]/[Controller].java
+- [ ] T019 [US1] Add validation and error handling
+- [ ] T020 [US1] Add logging for user story 1 operations
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 

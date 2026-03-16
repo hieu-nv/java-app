@@ -1,10 +1,10 @@
 <!--
 Sync Impact Report:
-- Version change: 1.0.0 → 1.1.0
+- Version change: 1.2.1 → 1.3.0
 - List of modified principles:
   - N/A
 - Added sections:
-  - N/A
+  - VII. MyBatis for Data Access
 - Removed sections:
   - N/A
 - Templates requiring updates:
@@ -42,12 +42,24 @@ Every major operation MUST be observable. Use structured logging and export mean
 The system must provide enough diagnostic information to troubleshoot issues in production 
 without requiring debugger access.
 
+### VI. Feature-Based Structure
+The codebase MUST be organized by business feature. Within each Hexagonal layer (Domain, 
+Application, Adapters), code should be grouped into feature-specific packages. This ensures that 
+all components related to a single business capability are co-located, improving discoverability 
+and reducing cognitive load during maintenance.
+
+### VII. MyBatis for Data Access
+MyBatis MUST be used for the data layer implementation. All database interactions must be 
+orchestrated via MyBatis mappers. SQL queries should be maintained in XML mapper files to 
+ensure clear separation between Java code and data access logic, facilitating easier 
+optimization and maintenance of complex queries.
+
 ## Additional Constraints
 
-The technology stack is mandated as **Java 25** and **Spring Boot 4**. These MUST be used for 
-all new feature implementations. The frameworks must be employed in a way that supports the 
-separation of concerns required by Hexagonal Architecture. Dependency Injection must be used 
-to wire Adapters to Ports.
+The technology stack is mandated as **Java 25**, **Spring Boot 4.0.3**, and **MyBatis**. These 
+MUST be used for all new feature implementations. The frameworks must be employed in a way 
+that supports the separation of concerns required by Hexagonal Architecture. Dependency 
+Injection must be used to wire Adapters (including MyBatis-based Persistence Adapters) to Ports.
 
 ## Development Workflow
 
@@ -59,7 +71,23 @@ to wire Adapters to Ports.
 ## Governance
 
 This constitution is the foundational document for the project and supersedes all other 
-practices. Amendments require a version bump and must be documented here. Any deviation from 
-these principles must be explicitly justified in the implementation plan.
+practices. 
 
-**Version**: 1.1.0 | **Ratified**: 2026-03-15 | **Last Amended**: 2026-03-15
+### Amendment Procedure
+Amendments are proposed via Pull Requests to this file. All active developers must be notified 
+of proposed changes. Once approved, the version must be bumped and the `LAST_AMENDED_DATE` 
+updated.
+
+### Versioning Policy
+We follow semantic versioning for this constitution:
+- **MAJOR**: Backward incompatible changes to core principles or fundamental re-architecture.
+- **MINOR**: Addition of new principles (like MyBatis adoption) or material expansion of guidance.
+- **PATCH**: Clarifications, wording improvements, or non-semantic refinements.
+
+### Compliance Review
+Every Implementation Plan (`plan.md`) must include a "Constitution Check". Pull Requests that 
+violate these principles without explicit, documented justification in the approved plan will 
+be rejected. Periodic compliance reviews will be conducted as part of the project's technical 
+governance.
+
+**Version**: 1.3.0 | **Ratified**: 2026-03-15 | **Last Amended**: 2026-03-16

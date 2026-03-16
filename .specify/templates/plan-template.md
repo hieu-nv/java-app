@@ -18,9 +18,9 @@
 -->
 
 **Language/Version**: Java 25  
-**Primary Dependencies**: Spring Boot 4  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
+**Primary Dependencies**: Spring Boot 4.0.3, MyBatis  
+**Storage**: [e.g., PostgreSQL, MySQL, H2] (MyBatis mappers REQUIRED)  
+**Testing**: JUnit 5, Mockito, MyBatis-Spring-Boot-Starter-Test
 **Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
 **Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
@@ -32,9 +32,11 @@
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
 - [ ] **Hexagonal Architecture Compliance**: Core logic isolated? Ports defined?
+- [ ] **Feature-Based Structure**: Is the code organized by business capability?
 - [ ] **Test-First Commitment**: Are test scenarios prioritized for this feature?
 - [ ] **Domain Alignment**: Does the plan reflect the ubiquitous language?
 - [ ] **Observability**: Is logging and metric collection planned?
+- [ ] **MyBatis Usage**: All data access via MyBatis mappers (XML)? No direct SQL in Java logic?
 
 ## Project Structure
 
@@ -50,26 +52,25 @@ specs/[###-feature]/
 └── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
 ```
 
-### Source Code (Hexagonal Architecture)
+### Source Code (Hexagonal Architecture - Feature-Based)
 
 ```text
 src/
-├── domain/              # Core business logic (Entities, Value Objects, Services)
-│   ├── model/           # Data models/Entities
-│   ├── port/            # Inbound/Outbound interfaces
-│   └── service/         # Domain services logic
-├── adapter/             # Implementation of Ports (External interactions)
-│   ├── in/              # Inbound adapters (Web, CLI, UI)
-│   └── out/             # Outbound adapters (Persistence, External APIs)
-└── application/         # Orchestration (Use Cases, Transaction Management)
-
-tests/
-├── domain/              # Unit tests for core domain
-├── integration/         # Integration tests for adapters (DB, Web)
-└── contract/            # Contract tests for API ports
+├── domain/              # Core business logic
+│   └── [feature]/       # Feature-specific domain
+│       ├── model/       # Entities, Value Objects
+│       ├── port/        # Inbound/Outbound interfaces
+│       └── service/     # Domain services
+├── adapter/             # External implementations
+│   ├── in/              # Inbound adapters (Web, CLI)
+│   │   └── [feature]/   # Feature-specific controllers/entry
+│   └── out/             # Outbound adapters (Persistence, API)
+│       └── [feature]/   # Feature-specific DB repositories/clients
+└── application/         # Orchestration
+    └── [feature]/       # Feature-specific Use Cases
 ```
 
-**Structure Decision**: Hexagonal Architecture (Ports and Adapters) as mandated by the constitution.
+**Structure Decision**: Hexagonal Architecture (Ports and Adapters) with Feature-Based organization as mandated by the constitution.
 
 ## Complexity Tracking
 

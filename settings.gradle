@@ -1,0 +1,6 @@
+rootProject.name = 'java-app'
+
+include 'api'
+include 'core'
+include 'data'
+include 'gateway'
