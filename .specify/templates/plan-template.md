@@ -59,12 +59,7 @@ api/src/main/java/com/hieunv/app/
 ├── api/
 │   └── [feature]/       # Inbound adapters (Web controllers, entry points)
 ├── core/
-│   └── domain/
-│       ├── model/       # Entities, Value Objects
-│       ├── port/
-│       │   ├── in/      # Inbound port interfaces (Use Cases)
-│       │   └── out/     # Outbound port interfaces (Repositories)
-│       └── service/     # Domain services
+│   └── [feature]/       # Core business logic (Domain model, Use Cases, Ports, Services)
 └── data/
     └── adapter/
         └── out/

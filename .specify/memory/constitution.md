@@ -51,7 +51,7 @@ and reducing cognitive load during maintenance.
 **Package Naming Convention**:
 - Inbound adapters (Web controllers) → `com.hieunv.app.api.[feature]`  
 - Outbound adapters (Persistence) → `com.hieunv.app.data.adapter.out.[feature]`  
-- Domain model / ports / services → `com.hieunv.app.core.domain.*`
+- Domain model / ports / services → `com.hieunv.app.core.[feature]`
 
 ### VII. MyBatis for Data Access
 MyBatis MUST be used for the data layer implementation. All database interactions must be 

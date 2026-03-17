@@ -5,6 +5,7 @@ import com.hieunv.app.core.task.TaskRepository;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 
+@Repository
 public class PersistenceTaskRepository implements TaskRepository {
     @Override
     public List<Task> findAll() {
