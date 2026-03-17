@@ -1,4 +1,4 @@
-package com.hieunv.app.data.adapter.out.persistence;
+package com.hieunv.app.data.task;
 
 import com.hieunv.app.core.task.Task;
 import com.hieunv.app.core.task.TaskRepository;
