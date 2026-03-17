@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public class PersistenceTaskRepository implements TaskRepository {
+public class TaskRepositoryImpl implements TaskRepository {
     @Override
     public List<Task> findAll() {
         return List.of(new Task(1L, "Persisted Task", "Retrieved from Data Module"));
