@@ -1,3 +1,6 @@
 .gemini/
 .gradle/
 build/
+.idea/
+.agent/
+.github/

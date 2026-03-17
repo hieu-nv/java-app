@@ -55,19 +55,20 @@ specs/[###-feature]/
 ### Source Code (Hexagonal Architecture - Feature-Based)
 
 ```text
-src/
-├── domain/              # Core business logic
-│   └── [feature]/       # Feature-specific domain
+api/src/main/java/com/hieunv/app/
+├── api/
+│   └── [feature]/       # Inbound adapters (Web controllers, entry points)
+├── core/
+│   └── domain/
 │       ├── model/       # Entities, Value Objects
-│       ├── port/        # Inbound/Outbound interfaces
+│       ├── port/
+│       │   ├── in/      # Inbound port interfaces (Use Cases)
+│       │   └── out/     # Outbound port interfaces (Repositories)
 │       └── service/     # Domain services
-├── adapter/             # External implementations
-│   ├── in/              # Inbound adapters (Web, CLI)
-│   │   └── [feature]/   # Feature-specific controllers/entry
-│   └── out/             # Outbound adapters (Persistence, API)
-│       └── [feature]/   # Feature-specific DB repositories/clients
-└── application/         # Orchestration
-    └── [feature]/       # Feature-specific Use Cases
+└── data/
+    └── adapter/
+        └── out/
+            └── [feature]/  # Outbound adapters (Persistence, MyBatis repositories)
 ```
 
 **Structure Decision**: Hexagonal Architecture (Ports and Adapters) with Feature-Based organization as mandated by the constitution.

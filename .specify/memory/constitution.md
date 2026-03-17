@@ -1,10 +1,10 @@
 <!--
 Sync Impact Report:
-- Version change: 1.2.1 → 1.3.0
+- Version change: 1.3.0 → 1.3.1
 - List of modified principles:
-  - N/A
+  - VI. Feature-Based Structure (clarified package naming for API inbound adapters)
 - Added sections:
-  - VII. MyBatis for Data Access
+  - N/A
 - Removed sections:
   - N/A
 - Templates requiring updates:
@@ -48,6 +48,11 @@ Application, Adapters), code should be grouped into feature-specific packages. T
 all components related to a single business capability are co-located, improving discoverability 
 and reducing cognitive load during maintenance.
 
+**Package Naming Convention**:
+- Inbound adapters (Web controllers) → `com.hieunv.app.api.[feature]`  
+- Outbound adapters (Persistence) → `com.hieunv.app.data.adapter.out.[feature]`  
+- Domain model / ports / services → `com.hieunv.app.core.domain.*`
+
 ### VII. MyBatis for Data Access
 MyBatis MUST be used for the data layer implementation. All database interactions must be 
 orchestrated via MyBatis mappers. SQL queries should be maintained in XML mapper files to 
@@ -90,4 +95,4 @@ violate these principles without explicit, documented justification in the appro
 be rejected. Periodic compliance reviews will be conducted as part of the project's technical 
 governance.
 
-**Version**: 1.3.0 | **Ratified**: 2026-03-15 | **Last Amended**: 2026-03-16
+**Version**: 1.3.1 | **Ratified**: 2026-03-15 | **Last Amended**: 2026-03-17
