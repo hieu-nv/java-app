@@ -1,7 +1,7 @@
 package com.hieunv.app.data.adapter.out.persistence;
 
-import com.hieunv.app.core.domain.model.Task;
-import com.hieunv.app.core.domain.port.out.TaskRepository;
+import com.hieunv.app.core.task.Task;
+import com.hieunv.app.core.task.TaskRepository;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 

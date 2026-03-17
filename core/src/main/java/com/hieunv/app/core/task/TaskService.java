@@ -1,11 +1,10 @@
-package com.hieunv.app.core.application.service;
+package com.hieunv.app.core.task;
 
-import com.hieunv.app.core.domain.model.Task;
-import com.hieunv.app.core.domain.port.in.GetTasksUseCase;
+
 import org.springframework.stereotype.Service;
 import java.util.List;
 
-import com.hieunv.app.core.domain.port.out.TaskRepository;
+
 
 @Service
 public class TaskService implements GetTasksUseCase {

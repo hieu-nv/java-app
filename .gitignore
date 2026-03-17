@@ -1,6 +1,9 @@
 .gemini/
 .gradle/
+bin/
 build/
 .idea/
 .agent/
 .github/
+.entire/
+.cursor/

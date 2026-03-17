@@ -1,7 +1,7 @@
 package com.hieunv.app.api.task;
 
-import com.hieunv.app.core.domain.model.Task;
-import com.hieunv.app.core.domain.port.in.GetTasksUseCase;
+import com.hieunv.app.core.task.Task;
+import com.hieunv.app.core.task.GetTasksUseCase;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
